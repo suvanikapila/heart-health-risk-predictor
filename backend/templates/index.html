@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heart Health Risk Check</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="ecg-bg">
+
+<div class="app">
+
+<header>
+  <h1>❤️ Heart Health Risk Check</h1>
+  <p>Lifestyle-based heart health awareness</p>
+</header>
+
+<div class="progress">
+  <div id="progressBar" class="progress-bar"></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="card step active">
+  <h2>Basic Information</h2>
+
+  <label>Age</label>
+  <input id="age" type="number" placeholder="Enter age">
+
+  <label>Gender</label>
+  <select id="gender">
+    <option value="0">Prefer not to say</option>
+    <option value="1">Male</option>
+    <option value="2">Female</option>
+  </select>
+
+  <div class="row">
+    <div>
+      <label>Height (cm)</label>
+      <input id="height" type="number">
+    </div>
+    <div>
+      <label>Weight (kg)</label>
+      <input id="weight" type="number">
+    </div>
+  </div>
+
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card step">
+  <h2>Family History</h2>
+
+  <label>Heart disease in family?</label>
+  <select id="familyHeart">
+    <option value="0">No</option>
+    <option value="2">Yes</option>
+  </select>
+
+  <label>Diabetes / BP in family?</label>
+  <select id="familyMeta">
+    <option value="0">No</option>
+    <option value="2">Yes</option>
+  </select>
+
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="card step">
+  <h2>Lifestyle Habits</h2>
+
+  <label>Physical activity</label>
+  <select id="activity">
+    <option value="0">Daily</option>
+    <option value="1">Few days/week</option>
+    <option value="2">Rarely</option>
+  </select>
+
+  <label>Smoking</label>
+  <select id="smoking">
+    <option value="0">No</option>
+    <option value="2">Yes</option>
+  </select>
+
+  <label>Alcohol</label>
+  <select id="alcohol">
+    <option value="0">Rare</option>
+    <option value="1">Weekly</option>
+    <option value="2">Frequent</option>
+  </select>
+
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="card step">
+  <h2>Daily Well-Being</h2>
+
+  <label>Sleep quality</label>
+  <select id="sleep">
+    <option value="0">Good</option>
+    <option value="1">Average</option>
+    <option value="2">Poor</option>
+  </select>
+
+  <label>Stress level</label>
+  <select id="stress">
+    <option value="0">Low</option>
+    <option value="1">Moderate</option>
+    <option value="2">High</option>
+  </select>
+
+  <label>Diet quality</label>
+  <select id="diet">
+    <option value="0">Balanced</option>
+    <option value="1">Mixed</option>
+    <option value="2">Unhealthy</option>
+  </select>
+
+  <button onclick="calculateRisk()">Analyze Heart Health</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+<h2>Your Heart Health Summary</h2>
+
+<div class="metrics">
+
+  <!-- HEART RISK -->
+  <div class="metric">
+    <h3>Heart Risk Index</h3>
+    <div class="circle">
+      <svg width="140" height="140">
+        <circle cx="70" cy="70" r="60" stroke="#ffd6dd" stroke-width="12" fill="none"/>
+        <circle id="riskCircle" cx="70" cy="70" r="60"
+          stroke="#ff4d6d" stroke-width="12"
+          fill="none"
+          stroke-dasharray="377"
+          stroke-dashoffset="377"/>
+      </svg>
+      <span id="riskPercent">0%</span>
+    </div>
+    <p id="riskMessage"></p>
+  </div>
+
+  <!-- BODY INDEX -->
+  <div class="metric">
+    <h3>Body Index</h3>
+    <div id="bmiIcon" class="icon">⚖️</div>
+    <p id="bmiValue">—</p>
+    <p id="bmiReason" class="metric-reason"></p>
+  </div>
+
+  <!-- LIFESTYLE -->
+  <div class="metric">
+    <h3>Lifestyle Score</h3>
+    <div id="lifeScore" class="life-score">— / 10</div>
+    <ul id="lifeReasons" class="metric-list"></ul>
+  </div>
+
+</div>
+
+<div class="explanation">
+  <h3>Why this result?</h3>
+  <p id="explainText"></p>
+</div>
+
+<ul id="tips"></ul>
+
+<p class="disclaimer">
+  This is an awareness tool, not a medical diagnosis.
+</p>
+
+<button onclick="location.reload()">Start Again</button>
+
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
